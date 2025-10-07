@@ -1,0 +1,990 @@
+@charset "UTF-8";
+
+/* all */
+
+html {
+  font-size: 100%;
+}
+body {
+  color: white;
+  font-size: 16px;
+  line-height: 1.7;
+  /* background-color: black; */
+  background-color: rgb(0, 0, 0);
+  position: relative;
+  min-height: 100vh;
+
+}
+
+a {
+  color: #121212;
+  text-decoration: none;
+}
+
+img {
+  max-width:100%;
+  object-fit: cover;
+  vertical-align: bottom;
+}
+
+li {
+  list-style: none;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 200px;
+  }
+
+/* flow */
+.flow {
+  display: flex;
+}
+
+/* aside */
+aside {
+position: fixed;
+  width: 300px;
+}
+
+.aside-img {
+  /* opacity: 0; */
+  transition: all 2s ease;
+  max-width: 300px;
+}
+.aside-img .active {
+  opacity: 1;
+}
+
+.lside img {
+  object-fit: cover;
+  height: 100vh; 
+}
+
+img.active {
+  opacity: 1;
+}
+
+img.lsides {
+  opacity: 0;
+  transition: all 2s ease;
+}
+
+/*
+メインビジュアル asaid
+animationを使用して、画像をフェードイン、フェードアウトで切り替えを行う
+
+※画像のフェード切り替えは、CSSアニメーション以外にも
+jQueryのプラグインを使う等便利なやり方が色々ありますが、
+今回は学習のためにアニメーションを使用しています。
+*/
+
+aside .lside .slide {
+  position: absolute;
+  top: 0;
+  right: 0;
+  /* 最初は3枚の画像を非表示にしておく */
+  opacity: 0;
+  /*
+  アニメーションを実行
+  fade：下で定義している「@keyframes fade」を実行
+  15s：「@keyframes fade」の処理を15秒かけて実行
+  infinite：アニメーションの処理を無限に繰り返す
+  */
+  animation: lside 30s infinite;
+}
+
+/*
+1枚目の画像のアニメーション実行タイミングを設定
+「animation-delay: 0s;」ですぐに実行
+*/
+aside .lside .slide:nth-child(1) {
+  animation-delay: 0s;
+}
+
+/*
+2枚目の画像のアニメーション実行タイミングを設定
+「animation-delay: 5s;」で5秒後に実行
+*/
+aside .lside .slide:nth-child(2) {
+  animation-delay: 10s;
+}
+
+/*
+3枚目の画像のアニメーション実行タイミングを設定
+「animation-delay: 10s;」で10秒後に実行
+*/
+aside .lside .slide:nth-child(3) {
+  animation-delay: 20s;
+}
+
+aside .lside .slide img {
+  object-fit: cover;
+}
+
+
+/*
+アニメーション処理
+上の「animation」で15sを指定しているので下記の処理を15秒かけて実行
+0%が0秒を表し、100%が15秒後を表す。
+
+0%の「opacity: 0;」で非表示の状態からスタートし、
+15%になるまでの間に少しづつ画像を表示（フェードイン）させる。
+そこから30%の時点までは画像を表示させたままの状態を維持し、
+45%の時点に向けて画像を非表示（フェードアウト）する。
+そこから100%まで非表示の状態を維持する。
+*/
+@keyframes lside {
+  0% {
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  45% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* header */
+
+header {
+max-width: 1200px;
+margin:  0 auto;
+}
+
+.container {
+  padding-left: 300px;
+}
+
+.header-banner{
+  text-align: center;
+}
+
+.top-img {
+  max-height: 300px;
+  object-fit: cover;
+  width: 100%;
+
+}
+
+.fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%; 
+}
+
+nav div {
+  color: white;
+  font-size: 2rem;
+  line-height: 60px;
+  position: absolute;
+  top: 0;
+  left: 2%;
+  visibility: hidden;
+}
+.visible-title {
+  visibility: visible;
+}
+
+#navi ul{
+  display: flex;
+  justify-content: space-around; 
+}
+
+nav ul li { 
+  display: inline-block;
+  line-height: 60px;
+}
+nav ul li a {
+  text-decoration: none; 
+  color: #a9abae;
+  font-size: 20px;
+}
+
+
+.wrapper {
+  max-width: 1200px;
+  padding: 0 16px;
+  margin: 0 auto;
+}
+
+
+
+
+/* footer */
+
+footer{
+   background-color:black ;
+   text-align: center;
+   padding: 5px;
+position: absolute;
+bottom: 0;
+width: calc(100% - 300px);
+
+}
+
+footer p{
+  color: white;
+  padding: 20px;
+}
+
+/* about */
+
+.lever {
+  max-height: 350px;
+  object-fit: cover;
+  max-width: 400px;
+}
+
+.pad {
+  max-height: 350px;
+  object-fit: cover;
+}
+
+.lever-text {
+  padding-top: 30px;
+}
+
+.pad-img {
+  padding-top: 100px;
+}
+
+.about-text {
+  text-align: center;
+}
+.about-img {
+
+  text-align: center;
+}
+
+.about-box {
+  /* border: 1px solid green; */
+display: flex;
+max-width: 1200px;
+margin: 0 auto;
+margin-top: 50px;
+/* max-height: 100vh; */
+padding-bottom: 170px;
+}
+
+.about-inbox {
+  margin-top: 70px;
+  width: 50%;
+ padding: 20px;
+}
+
+/* index */
+ .index {
+  margin-top: 50px;
+ }
+
+  .img-flex {
+    display: flex;
+    gap: 20px;
+  }
+
+  .img-flex2 {
+    width: 70%;    
+  }
+  .img-flex3 {
+    margin-bottom: 20px;
+  }
+
+  .img-flex4 {
+    width: 100%;
+    height:60vh;
+  }
+
+  .img-flex5 {
+    width: 70%;
+    height: 600px;
+    margin-bottom: 80px;
+  }
+  
+  .img-flex6 {
+    width: 100%;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+ .img1 {
+  width: 50%;
+  height: 280px;
+ }
+
+ .img2 {
+  width: 100%;
+  height: 280px;
+  margin-bottom: 20px;
+ }
+
+ .img3 {
+  width: 60%;
+  height: 290px;
+ }
+
+ .img4 {
+  width: 37%;
+  height: 290px;
+ }
+
+ .img5 {
+  width: 30%;
+  height: 600px;
+
+ }
+
+  .img6 {
+    width: 30%;
+    height: 600px;
+  }
+  
+
+
+/* item */
+.item-box {
+
+  display: flex;
+  margin-bottom: 55px;
+justify-content: space-between;
+align-items: center;
+}
+
+.l-box {
+width: 55%;
+/* border: 1px solid red; */
+text-align: center;
+}
+
+.l-box p {
+  text-align:left;
+
+}
+
+.r-box {
+width: 45%;
+text-align: center;
+}
+
+.r-box h3 {
+  font-size: 32px;
+}
+
+
+.blue {
+
+  object-fit: cover;
+
+}
+
+.other li {
+  padding: 0 20px;
+}
+
+.other-img {
+  width: 100%;
+  height: 20vw;
+}
+
+.btn_input2 {
+  position: relative;
+  width: 70%;
+  margin: 0 auto;
+}
+
+.btn_input2 span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 50px;
+  box-sizing: border-box;
+  background: repeating-linear-gradient(45deg, #ffffff, #ffffff 3px, #e7e7e7 3px, #e7e7e7 30px);
+  color: #333;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  z-index: -1;
+  margin: 0 auto;
+  margin-top: 20px;
+
+}
+
+
+.btn_08 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 50px;
+  background: #fff;
+  border: 1px solid #000;
+  box-sizing: border-box;
+  transition-duration: 0.2s;
+  margin-top: 20%;
+}
+
+
+.btn_08:hover {
+  transform: translate(4px,6px);
+}
+
+
+/* items */
+
+.items-img {
+
+  display: grid;
+   grid-template-columns: 1fr 1fr 1fr;
+}
+
+.items-pad {
+  height: 300px;
+}
+
+.items-pad img {
+  width: 100%;
+  height: 100%;
+}
+
+
+/* contact  */
+
+.contact {
+max-width: 1200px;
+ 
+}
+
+.contact-wrapper {
+  padding: 20px;
+  position: relative;
+  width: 68%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-wrapper label{
+  padding-top: 10px;
+  padding-bottom: 10px;
+  text-align: start;
+  display: block;
+}
+
+/* Left contact page */
+.form-horizontal {
+  /* max-width: 1000px; */
+  font-family: 'Lato';
+  font-weight: 400;
+}
+
+.form-control, 
+textarea {
+  width: 100%;
+  background-color: rgb(0, 0, 0);
+  color: #fff;
+  letter-spacing: 1px;
+  border: 1px solid white;
+  height: 50px;
+  padding: 10px;
+}
+
+/* Begin Right Contact Page */
+.direct-contact-container {
+  max-width: 400px;
+}
+
+/* Location, Phone, Email Section */
+
+.place {
+  margin-left: 62px;
+}
+
+.phone {
+  margin-left: 56px;
+}
+
+.gmail {
+  margin-left: 53px;
+}
+
+
+/* but */
+
+/* .btn_08 span{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50%;
+  height: 55px;
+  box-sizing: border-box;
+  background: repeating-linear-gradient(45deg, #ffffff, #ffffff 3px, #e7e7e7 3px, #e7e7e7 30px);
+  color: #333;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  position: relative;
+ margin: 0 auto;
+  margin-top: 20px;
+
+} */
+
+/* .btn_08 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 50px;
+  box-sizing: border-box;
+  background: repeating-linear-gradient(45deg, #ffffff, #ffffff 3px, #e7e7e7 3px, #e7e7e7 30px);
+  color: #333;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  z-index: -1;
+  margin: 0 auto;
+  margin-top: 20px;
+
+} */
+
+/* .btn_input span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 50px;
+  background: #fff;
+  border: 1px solid #000;
+  box-sizing: border-box;
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  transition-duration: 0.2s;
+} */
+/* .btn_input:hover span {
+  left: -1px;
+  top: -1px;
+} */
+/* ------ */
+.btn_input {
+  position: relative;
+}
+
+.btn_input span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 50px;
+  box-sizing: border-box;
+  background: repeating-linear-gradient(45deg, #ffffff, #ffffff 3px, #e7e7e7 3px, #e7e7e7 30px);
+  color: #333;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  z-index: -1;
+  margin: 0 auto;
+  margin-top: 20px;
+
+}
+
+
+.btn_06 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 50px;
+  background: #fff;
+  border: 1px solid #000;
+  box-sizing: border-box;
+  transition-duration: 0.2s;
+  margin-top: 5%;
+}
+
+
+.btn_06:hover {
+  transform: translate(4px,6px);
+}
+
+/* about button */
+a.btn_07 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40%;
+  height: 50px;
+  box-sizing: border-box;
+  background: repeating-linear-gradient(45deg, #ffffff, #ffffff 3px, #e7e7e7 3px, #e7e7e7 30px);
+  color: #333;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  position: relative;
+  margin-left: 23vw;
+  margin-top: 20px;
+
+}
+a.btn_07 span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 50px;
+  background: #fff;
+  border: 1px solid #000;
+  box-sizing: border-box;
+  position: absolute;
+  top: -6px;
+  left: -10px;
+  transition-duration: 0.2s;
+}
+a.btn_07:hover span {
+  left: -5px;
+  top: -1px;
+}
+
+
+/* cf7 style */
+.wpcf7-list-item {
+  margin: 0;
+}
+
+.wpcf7-list-item:not(:first-child) {
+  margin-left: 16px;
+}
+
+.wpcf7-list-item-label {
+  font-weight: bold;
+  margin-left: 8px;
+}
+
+input[type="radio"] {
+  appearance: button;
+}
+
+input[type="checkbox"] {
+  appearance: checkbox;
+}
+
+
+@media (max-width: 600px) {
+
+  header {
+max-width: 600px;
+}
+
+.hamburger {
+  width: 75px;
+  height: 75px;
+  background-color: #000000;
+  position: fixed;
+  top: 1%;
+  right: 0;
+  z-index: 30;
+  cursor: pointer;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+.hamburger:hover {
+  opacity: 0.7;
+}
+
+/* ハンバーガーメニューの線の設定（メニューが閉じている時） */
+.hamburger span {
+  width: 50px;
+  height: 2px;
+  background: #fff;
+  position: absolute;
+  transition: 0.3s;
+  right: 16%;
+}
+
+/* 1本目の線の位置を設定 */
+.hamburger span:nth-child(1) {
+  top: 30%;
+}
+
+/* 2本目の線の位置を設定 */
+.hamburger span:nth-child(2) {
+  top: 50%;
+}
+
+/* 3本目の線の位置を設定 */
+.hamburger span:nth-child(3) {
+  top: 70%;
+}
+
+/*
+ハンバーガーメニューの線の設定（メニューが開いている時）
+1本目の線を-45度回転
+*/
+.open .hamburger span:nth-child(1) {
+  top: 47%;
+  background: #fff;
+  transform: rotate(-45deg);
+}
+
+/* 2本目と3本目は重ねて45度回転 */
+.open .hamburger span:nth-child(2),
+.open .hamburger span:nth-child(3) {
+  top: 47%;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+#navi {
+  width: 100%;
+  height: 100vh;
+  background-color: #000000;
+  color: #080808;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  text-align: center;
+  transition: all 0.6s ease;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.open #navi {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+#navi .menu {
+  margin: 80px 0 40px;
+}
+
+#navi .menu li {
+  margin-bottom: 20px;
+}
+
+#navi .menu a {
+  color: #fff;
+  font-weight: bold;
+}
+
+#navi ul {
+ flex-direction: column;
+  padding-right: 5%;
+}
+#navi ul li {
+  padding-right: 4%;
+  text-align: right;
+}
+
+
+img.top-img {
+ max-height: 100px;
+}
+
+footer {
+  width: 100%;
+}
+
+/* asaide */
+aside ul li img {
+  display: none !important;
+  opacity: -10;
+}
+
+.container {
+  padding-left: 0;
+}
+
+/* about */
+
+.about-box{
+  display: block;
+}
+
+.container {
+margin: 0 auto;
+}
+
+.about-box {
+  max-width: 600px;
+}
+
+.about-inbox {
+  width: 100%;
+}
+
+a.btn_07 {
+  left: 0;
+  width: 80%;
+  margin: 0 auto;
+}
+
+/* contact */
+
+.contact{
+  max-width: 600px;
+  min-height: 60vh;
+}
+
+.contact-wrapper {
+  width: 100%;
+}
+
+.btn_06 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 50px;
+  background: #fff;
+  border: 1px solid #000;
+  box-sizing: border-box;
+  transition-duration: 0.2s;
+  margin-top: 5%;
+}
+
+.btn_input {
+  width: 40%;
+margin-top: 40px;
+  left: 30%;
+}
+
+.btn_input span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 50px;
+  box-sizing: border-box;
+  background: repeating-linear-gradient(45deg, #ffffff, #ffffff 3px, #e7e7e7 3px, #e7e7e7 30px);
+  color: #333;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  z-index: -1;
+  margin: 0 auto;
+  margin-top: 20px;
+
+}
+
+/* items */
+
+.items {
+  text-align: center;
+}
+
+.items-img {
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+padding-bottom: 90px;
+}
+
+/* item */
+
+.item {
+  width: 600px;
+margin: 0 auto;
+}
+
+.item-box {
+ display: inline-block;
+}
+
+.l-box  {
+  width: 100%;
+  margin-top: 40px;
+}
+ .r-box {
+  width: 100%;
+  margin-top: 40px;
+
+}
+
+
+/* index */
+
+  .index {
+    height: 900px;
+  }
+
+  .img-flex3 {
+    margin-bottom: 20px;
+  }
+
+  .img-flex4 {
+    width: 100%;
+    height: 700px;
+  }
+
+  .img-flex5 {
+
+    height: 300px;
+    margin-bottom: 80px;
+  }
+  
+  .img-flex6 {
+    width: 100%;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+ .img1 {
+
+  height: 200px;
+  /* margin-right:  */
+ }
+
+ .img2 {
+  width: 100%;
+  height: 180px;
+  margin-bottom: 20px;
+ }
+
+ .img3 {
+
+  height: 190px;
+ }
+
+ .img4 {
+
+  height: 190px;
+ }
+
+ .img5 {
+  width: 30%;
+  height: 400px;
+  margin-left: 30px;
+ }
+
+  .img6 {
+    width: 30%;
+    height: 400px;
+    margin-left: 30px;
+  }
+
+}
